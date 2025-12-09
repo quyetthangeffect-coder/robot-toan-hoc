@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Robot Toán Học - Cộng & Trừ cho Bé</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: radial-gradient(circle at top, #e3f2fd, #f1f8e9, #e1f5fe);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      margin: 8px;
+      border-radius: 24px;
+      background: #ffffffee;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 12px 16px;
+      background: linear-gradient(120deg, #1976d2, #64b5f6);
+      color: #e3f2fd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-robot {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #0d47a1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-sub {
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .header-right {
+      font-size: 0.75rem;
+      max-width: 180px;
+      text-align: right;
+    }
+
+    main {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      color: #616161;
+      text-align: center;
+      padding: 6px 10px 10px;
+      background: #fafafa;
+      border-top: 1px solid #eeeeee;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    .card {
+      border-radius: 22px;
+      background: #f5f5f5;
+      border: 1px solid #e0e0e0;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .home-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1565c0;
+      margin-bottom: 6px;
+    }
+
+    .home-sub {
+      font-size: 0.95rem;
+      color: #424242;
+      margin-bottom: 12px;
+    }
+
+    .range-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .range-field {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 140px;
+      flex: 1;
+    }
+
+    .range-field label {
+      font-size: 0.8rem;
+      color: #2e7d32;
+    }
+
+    .range-field input {
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid #c5e1a5;
+      font-size: 0.9rem;
+      outline: none;
+      text-align: center;
+    }
+
+    .start-btn {
+      margin-top: 14px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: none;
+      background: #1976d2;
+      color: #e3f2fd;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    table thead {
+      background: #e3f2fd;
+    }
+
+    table th, table td {
+      padding: 6px 8px;
+      border: 1px solid #bbdefb;
+      text-align: center;
+    }
+
+    .answer-btn {
+      border-radius: 18px;
+      border: 1px solid #cfd8dc;
+      background: #ffffff;
+      padding: 10px 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #263238;
+      cursor: pointer;
+      min-height: 60px;
+    }
+
+    .answer-btn.correct { background: #e8f5e9; border-color: #66bb6a; }
+    .answer-btn.wrong { background: #ffebee; border-color: #ef5350; }
+
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="logo-robot">🤖</div>
+        <div>
+          <div class="brand-title">Robot Toán Học</div>
+          <div class="brand-sub">Cộng &amp; Trừ cho bé 5–7 tuổi</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- █████ TRANG CHỦ █████ -->
+      <section id="screen-home" class="screen active">
+        
+        <div class="card">
+          <div class="home-title">Chào mừng kỹ sư nhí!</div>
+          <div class="home-sub">Bé vui lòng nhập tên để robot ghi bảng điểm và luyện tập tốt hơn.</div>
+
+          <div class="range-row">
+            <div class="range-field">
+              <label>Tên của bé</label>
+              <input type="text" id="input-child-name" placeholder="Ví dụ: Bé Nam" />
+            </div>
+          </div>
+
+          <div class="home-sub" style="margin-top:10px;">
+            Chọn phép tính muốn luyện và nhập phạm vi phù hợp.
+          </div>
+
+          <div class="range-row">
+            <label><input type="checkbox" id="chk-plus" checked /> Phép cộng (+)</label>
+            <label><input type="checkbox" id="chk-minus" /> Phép trừ (−)</label>
+          </div>
+
+          <div class="range-row">
+            <div class="range-field">
+              <label>Giới hạn tổng (≤) cho phép cộng</label>
+              <input type="number" id="input-max-sum" value="20" min="1" />
+            </div>
+
+            <div class="range-field">
+              <label>Số lớn nhất trong phép trừ</label>
+              <input type="number" id="input-max-sub" value="20" min="1" />
+            </div>
+          </div>
+
+          <button id="btn-start" class="start-btn">BẮT ĐẦU 🚀</button>
+          <div id="home-error" style="color:#d32f2f; margin-top:6px; font-size:0.8rem;"></div>
+
+        </div>
+
+        <!-- █████ BẢNG ĐIỂM (LOCALSTORAGE) █████ -->
+        <div class="card">
+          <div class="home-title" style="font-size:1.2rem;">📋 Bảng điểm của bé</div>
+          <div style="font-size:0.85rem; color:#424242; margin-bottom:8px;">
+            Robot ghi lại từng lần bé luyện toán. Dữ liệu được lưu trong máy và không cần internet.
+          </div>
+
+          <table id="score-table">
+            <thead>
+              <tr>
+                <th>Tên bé</th>
+                <th>Loại bài</th>
+                <th>Phạm vi</th>
+                <th>Điểm</th>
+                <th>Thời gian</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- █████ MÀN HÌNH LÀM BÀI █████ -->
+      <section id="screen-quiz" class="screen">
+        <div style="font-size:1.2rem; font-weight:700; text-align:center; margin-bottom:10px;">
+          <span id="quiz-child-name"></span> đang luyện tập!
+        </div>
+
+        <div id="quiz-info" style="text-align:center; margin-bottom:10px;"></div>
+
+        <div id="question-text" style="
+          text-align:center; 
+          font-size:2rem; 
+          font-weight:700; 
+          margin-bottom:12px;
+          color:#1565c0;
+        ">2 + 3 = ?</div>
+
+        <div id="answers" style="
+          display:grid;
+          grid-template-columns:repeat(2,1fr);
+          gap:10px;
+        "></div>
+
+        <div id="feedback" style="text-align:center; margin-top:12px; font-size:1.2rem;"></div>
+      </section>
+
+      <!-- █████ TỔNG KẾT █████ -->
+      <section id="screen-summary" class="screen">
+        <div class="card" style="text-align:center;">
+          <div id="summary-face" style="font-size:3rem;">🎉</div>
+          <div id="summary-title" style="font-size:1.4rem; font-weight:700; margin-top:6px;">Hoàn thành!</div>
+          <div id="summary-score" style="font-size:1.2rem; margin-top:6px;"></div>
+          <div id="summary-msg" style="font-size:0.9rem; color:#37474f; margin-top:6px;"></div>
+
+          <button id="btn-restart" class="start-btn" style="margin-top:14px;">Luyện lại 🔁</button>
+          <button id="btn-home" class="start-btn" style="background:#757575; margin-top:10px;">
+            Về trang chủ 🏠
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      👨‍👩‍👧 Phụ huynh có thể xem bảng điểm để theo dõi tiến bộ của bé.  
+    </footer>
+
+  </div>
+
+<script>
+(function () {
+
+  /* =============================================================
+      TRẠNG THÁI & HÀM TIỆN ÍCH
+  ============================================================= */
+
+  let childName = "";
+  let usePlus = true;
+  let useMinus = false;
+  let maxSum = 20;
+  let maxSub = 20;
+
+  let quizIndex = 1;
+  let quizScore = 0;
+  let correctAnswer = null;
+
+  const TOTAL_QUESTIONS = 10;
+
+  function $(id) { return document.getElementById(id); }
+
+  function switchScreen(screenId) {
+    ["screen-home", "screen-quiz", "screen-summary"].forEach(s =>
+      $(s).classList.remove("active")
+    );
+    $(screenId).classList.add("active");
+  }
+
+  function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function speakYeah() {
+    try {
+      const u = new SpeechSynthesisUtterance("Yeah!");
+      u.lang = "en-US";
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+
+  /* =============================================================
+      ĐỌC & GHI BẢNG ĐIỂM (LOCAL STORAGE)
+  ============================================================= */
+
+  function loadScoreTable() {
+    const data = JSON.parse(localStorage.getItem("mathScores") || "[]");
+    const tbody = $("#score-table").querySelector("tbody");
+    tbody.innerHTML = "";
+
+    data.slice().reverse().forEach(row => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${row.name}</td>
+        <td>${row.type}</td>
+        <td>${row.range}</td>
+        <td>${row.score}/10</td>
+        <td>${row.time}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function addScoreRecord(record) {
+    const data = JSON.parse(localStorage.getItem("mathScores") || "[]");
+    data.push(record);
+    localStorage.setItem("mathScores", JSON.stringify(data));
+  }
+
+
+  /* =============================================================
+      TẠO PHÉP TÍNH NGẪU NHIÊN
+  ============================================================= */
+
+  function createProblem() {
+    let op;
+
+    if (usePlus && useMinus) op = Math.random() < 0.5 ? "+" : "-";
+    else if (usePlus) op = "+";
+    else op = "-";
+
+    let a, b, ans;
+
+    if (op === "+") {
+      a = randomInt(0, maxSum);
+      b = randomInt(0, maxSum - a);
+      ans = a + b;
+    } else {
+      a = randomInt(0, maxSub);
+      b = randomInt(0, a);
+      ans = a - b;
+    }
+
+    correctAnswer = ans;
+
+    let answers = new Set([ans]);
+    while (answers.size < 4) {
+      let noise = ans + randomInt(-3, 3);
+      if (noise >= 0) answers.add(noise);
+    }
+
+    let arr = [...answers];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = randomInt(0, i);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+
+    return { a, b, op, answers: arr };
+  }
+
+
+  /* =============================================================
+      HIỂN THỊ MỘT CÂU HỎI
+  ============================================================= */
+
+  function renderQuestion() {
+    const p = createProblem();
+    const { a, b, op, answers } = p;
+
+    $("quiz-info").textContent = `Câu ${quizIndex} / ${TOTAL_QUESTIONS}`;
+    $("question-text").textContent = `${a} ${op} ${b} = ?`;
+
+    const box = $("answers");
+    box.innerHTML = "";
+
+    answers.forEach(v => {
+      const btn = document.createElement("button");
+      btn.className = "answer-btn";
+      btn.textContent = v;
+      btn.onclick = () => handleAnswer(v, btn);
+      box.appendChild(btn);
+    });
+
+    $("feedback").textContent = "";
+  }
+
+
+  /* =============================================================
+      XỬ LÝ CHỌN ĐÁP ÁN
+  ============================================================= */
+
+  function handleAnswer(val, btn) {
+    const box = $("answers").querySelectorAll(".answer-btn");
+
+    box.forEach(b => {
+      b.disabled = true;
+      if (Number(b.textContent) === correctAnswer) b.classList.add("correct");
+    });
+
+    if (val === correctAnswer) {
+      quizScore++;
+      speakYeah();
+      $("feedback").textContent = "😄 Đúng rồi!";
+    } else {
+      btn.classList.add("wrong");
+      $("feedback").textContent = "😢 Chưa đúng!";
+    }
+
+    setTimeout(() => {
+      quizIndex++;
+      if (quizIndex > TOTAL_QUESTIONS) showSummary();
+      else renderQuestion();
+    }, 900);
+  }
+
+
+  /* =============================================================
+      MÀN HÌNH TỔNG KẾT
+  ============================================================= */
+
+  function showSummary() {
+    switchScreen("screen-summary");
+
+    $("summary-score").textContent = `Bé ${childName} đạt ${quizScore} / 10 điểm`;
+
+    let msg = "";
+    if (quizScore <= 4) msg = "Con cần cố gắng luyện tập thêm nhé. Robot tin là con sẽ tiến bộ nhanh!";
+    else if (quizScore <= 8) msg = "Con làm rất tốt rồi! Hãy tiếp tục phát huy nhé!";
+    else msg = "Xuất sắc luôn! Con hãy giữ vững phong độ này nhé!";
+
+    $("summary-msg").textContent = msg;
+
+    // Lưu bảng điểm
+    const typeText = usePlus && useMinus ? "Cộng + Trừ" : (usePlus ? "Cộng" : "Trừ");
+    const rangeText = `+ ≤${maxSum}, − ≤${maxSub}`;
+    const timestamp = new Date().toLocaleString("vi-VN");
+
+    addScoreRecord({
+      name: childName,
+      type: typeText,
+      range: rangeText,
+      score: quizScore,
+      time: timestamp
+    });
+
+    loadScoreTable();
+  }
+
+
+  /* =============================================================
+      BẮT ĐẦU LÀM BÀI
+  ============================================================= */
+
+  function startQuiz() {
+    childName = $("input-child-name").value.trim();
+    usePlus = $("chk-plus").checked;
+    useMinus = $("chk-minus").checked;
+    maxSum = Number($("input-max-sum").value);
+    maxSub = Number($("input-max-sub").value);
+
+    if (!childName) {
+      $("home-error").textContent = "Bé vui lòng nhập tên trước khi bắt đầu.";
+      return;
+    }
+
+    if (!usePlus && !useMinus) {
+      $("home-error").textContent = "Hãy chọn ít nhất 1 phép tính.";
+      return;
+    }
+
+    $("home-error").textContent = "";
+
+    quizIndex = 1;
+    quizScore = 0;
+    $("quiz-child-name").textContent = childName;
+
+    switchScreen("screen-quiz");
+    renderQuestion();
+  }
+
+  $("btn-start").onclick = startQuiz;
+  $("btn-restart").onclick = startQuiz;
+  $("btn-home").onclick = () => switchScreen("screen-home");
+
+  loadScoreTable();
+
+})();
+</script>
+
+</body>
+</html>
